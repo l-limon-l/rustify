@@ -903,7 +903,7 @@ pub fn icon(ui: &mut Ui, key: impl Hash, a: Rect, i: Icon, label: &str, on: bool
         muted = c;
     }
     let c = if i == Icon::Heart { pink() } else { acc };
-    let mode = matches!(i, Icon::Shuffle | Icon::SmartShuffle | Icon::Repeat | Icon::RepeatOne);
+    let mode = matches!(i, Icon::Shuffle | Icon::SmartShuffle | Icon::Repeat | Icon::RepeatOne | Icon::Crossfade);
     let mut p = ui.painter();
     if css::spotify() {
         if mode {

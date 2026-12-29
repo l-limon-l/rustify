@@ -1,4 +1,5 @@
 {
+ "Added by": "Aggiunto da",
  "## What’s new": "## Novità",
  ", selected": ", selezionato",
  "0 dB": "0 dB",
@@ -43,6 +44,7 @@
  "Albums": "Album",
  "All": "Tutto",
  "All songs": "Tutti i brani",
+ "All tracks": "Tutti i brani",
  "Allow this artist": "Consenti questo artista",
  "Already in Liked Songs": "Già tra i brani che ti piacciono",
  "Appearance": "Aspetto",
@@ -450,5 +452,10 @@
  "Episode / Chapter": "Episodio / capitolo",
  "Version {version}  ·  {status}": "Versione {version}  ·  {status}",
  "Clear cache  ·  {size} MB": "Svuota cache  ·  {size} MB",
- "Source: {sources}": "Fonte: {sources}"
+ "Source: {sources}": "Fonte: {sources}",
+ "Vinyl": "Vinile",
+ "Pitch follows speed": "L'intonazione segue la velocità",
+ "Pitch follows speed. Press the BPM next to a song on the player to change only that one.": "L'intonazione segue la velocità. Premi i BPM accanto a un brano nel lettore per cambiare solo quello.",
+ "All songs go over into each other": "Tutti i brani si fondono tra loro",
+ "Mix all songs": "Mixa tutti i brani"
 }

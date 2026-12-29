@@ -1,4 +1,5 @@
 {
+ "Added by": "Hozzáadta",
  "## What’s new": "## Újdonságok",
  ", selected": ", kiválasztva",
  "0 dB": "0 dB",
@@ -43,6 +44,7 @@
  "Albums": "Albumok",
  "All": "Összes",
  "All songs": "Összes dal",
+ "All tracks": "Összes dal",
  "Allow this artist": "Előadó engedélyezése",
  "Already in Liked Songs": "Már a Kedvelt dalok között van",
  "Appearance": "Megjelenés",
@@ -450,5 +452,10 @@
  "Episode / Chapter": "Epizód / fejezet",
  "Version {version}  ·  {status}": "{version} verzió  ·  {status}",
  "Clear cache  ·  {size} MB": "Gyorsítótár törlése  ·  {size} MB",
- "Source: {sources}": "Forrás: {sources}"
+ "Source: {sources}": "Forrás: {sources}",
+ "Vinyl": "Vinyl",
+ "Pitch follows speed": "A hangmagasság követi a sebességet",
+ "Pitch follows speed. Press the BPM next to a song on the player to change only that one.": "A hangmagasság követi a sebességet. Csak az adott dal módosításához nyomd meg a BPM-et a lejátszóban a dal mellett.",
+ "All songs go over into each other": "Minden dal egymásba olvad",
+ "Mix all songs": "Az összes dal mixelése"
 }

@@ -39,6 +39,7 @@ pub enum Event {
     Page(Route, u64, Result<Arc<Page>, &'static str>),
     /// An unchanged collection needs no new page. A failed check keeps the last good one.
     Likes(u64, Result<Option<Arc<Page>>, ()>),
+    ArtistBatch(Route, u64, Option<Box<ArtistTracks>>),
     /// `Err(true)` if the server does not have the picture. The bool is true
     /// when the bytes came from a local/disk cache and should show without a fade.
     Art(String, Result<(u32, u32, Vec<u8>, u32, Vec<u8>), bool>, bool),
@@ -237,6 +238,14 @@ impl Jobs {
             j.send(Event::Likes(id, result));
         });
     }
+    pub fn artist_batch(&self, route: Route, id: u64, mut cursor: Box<ArtistTracks>) {
+        let j = self.clone();
+        tokio::spawn(async move {
+            let pf = Pathfinder::new(j.api.clone());
+            let arrived = tokio::time::timeout(PATIENCE, cursor.next(&pf)).await.is_ok();
+            j.send(Event::ArtistBatch(route, id, arrived.then_some(cursor)));
+        });
+    }
     pub fn search_more(&self, r: Route, query: String, group: SearchGroup, offset: u64) {
         let j = self.clone();
         tokio::spawn(async move {
@@ -361,6 +370,12 @@ impl Jobs {
             ),
             Route::Lyrics(u) => Page::Lyrics(lyrics::load_lyrics(api, u).await?),
             Route::Records(u) => Page::Records(load_artist_records(&pf, u).await?),
+            Route::ArtistTracks(u) => {
+                let cursor = Box::new(ArtistTracks::new(&pf, u).await?);
+                let mut songs = ArtistSongs::default();
+                songs.append(cursor);
+                Page::ArtistTracks(Box::new(songs))
+            }
             Route::Genre(u) => Page::Genre(load_genre(&pf, u).await?),
             Route::Author(u) => Page::Genre(load_author(&sp, &pf, u).await?),
             Route::Section(u) => {
